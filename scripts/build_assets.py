@@ -74,34 +74,13 @@ def section_label(label: str, y: float, t: dict) -> str:
 
 # ----------------------------------------------------------------- intro ---
 def intro(t: dict) -> str:
-    height = 300
-    phrases = [
-        'Mostly I build software for fun and for myself.',
-        "Lately that's Openbox, an interactive visual AI & ML course.",
-        'Folio, a calm media gallery for Windows.',
-        'And Dustmap, a fast disk space analyzer.',
-    ]
-    slot = 6.0
-    period = slot * len(phrases)
-    fade = 0.9 / period * 100
-    hold = (slot - 0.9) / period * 100
-    out = slot / period * 100
-    style = '\n'.join([
-        '.phrase{opacity:0;animation:phrase %.0fs ease-in-out infinite}' % period,
-        '@keyframes phrase{0%%{opacity:0;transform:translateY(5px)}%.2f%%{opacity:1;transform:translateY(0)}'
-        '%.2f%%{opacity:1;transform:translateY(0)}%.2f%%,100%%{opacity:0;transform:translateY(-5px)}}' % (fade, hold, out),
-        '@media (prefers-reduced-motion:reduce){.p0{opacity:1}}',
-    ])
-    lines = '\n'.join(
-        f'<text class="phrase p{i} faint" x="2" y="262" style="font-weight:500;font-size:22px;animation-delay:{-((period - i * slot) % period):.0f}s">{escape(p)}</text>'
-        for i, p in enumerate(phrases))
+    height = 236
     body = f'''<circle cx="8" cy="30" r="5" fill="{t['dot']}"/>
 <text x="24" y="37" class="muted" style="font-weight:600;font-size:19px">Available for commissions</text>
 <text x="-4" y="152" class="fg" style="font-weight:700;font-size:104px;letter-spacing:-4px">wasti4</text>
-<text x="2" y="208" class="muted" style="font-weight:500;font-size:28px;letter-spacing:-.3px">Software engineer. Desktop, web, automation and embedded.</text>
-{lines}'''
+<text x="2" y="208" class="muted" style="font-weight:500;font-size:28px;letter-spacing:-.3px">Software engineer. Desktop, web, automation and embedded.</text>'''
     return document(height, 'wasti4', 'Software engineer for desktop apps, web apps, automation and embedded systems. Available for commissions.',
-                    t, body, style)
+                    t, body)
 
 
 # --------------------------------------------------------- project cards ---
