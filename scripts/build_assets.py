@@ -77,7 +77,8 @@ def intro(t: dict) -> str:
     height = 300
     phrases = [
         'Mostly I build software for fun and for myself.',
-        "Lately that's Folio, a calm media gallery for Windows.",
+        "Lately that's Openbox, an interactive visual AI & ML course.",
+        'Folio, a calm media gallery for Windows.',
         'And Dustmap, a fast disk space analyzer.',
     ]
     slot = 6.0
@@ -171,8 +172,10 @@ def main() -> None:
     for theme, t in THEMES.items():
         files = {
             'intro': intro(t),
+            'openbox': project(t, 'Openbox', ['An interactive visual course on', 'how modern AI and agents work.'],
+                               'TypeScript  ·  React  ·  WebGL2', MEDIA / 'openbox-lab.jpg', 'Selected work'),
             'folio': project(t, 'Folio', ['A calm, private media gallery', 'and player for Windows.'],
-                             'Electron  ·  React  ·  FFmpeg', MEDIA / 'folio-library.jpg', 'Selected work'),
+                             'Electron  ·  React  ·  FFmpeg', MEDIA / 'folio-library.jpg', None),
             'dustmap': project(t, 'Dustmap', ['See what fills your disk and', "clean up what's gathering dust."],
                                'TypeScript  ·  Electron  ·  C#', MEDIA / 'dustmap-overview.jpg', None),
             'services': services(t),

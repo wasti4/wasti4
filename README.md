@@ -6,6 +6,16 @@
 
 <br>
 
+<a href="https://github.com/wasti4/openbox">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/openbox-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/openbox-light.svg">
+  <img width="100%" alt="Openbox — an interactive visual course on how modern AI and agents work." src="assets/openbox-dark.svg">
+</picture>
+</a>
+
+<br>
+
 <a href="https://github.com/wasti4/folio-media-gallery">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/folio-dark.svg">
